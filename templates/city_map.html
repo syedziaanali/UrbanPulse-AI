@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City Map — UrbanPulse AI</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+  </head>
+  <body>
+    {% set active_page = 'city_map' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <div class="page-header-row">
+          <div>
+            <h1 class="welcome-title">City Map — Nagpur</h1>
+            <p class="welcome-subtitle">
+              Real-time geospatial layers across Nagpur, Maharashtra, India.
+            </p>
+          </div>
+
+          <div class="layer-filter-bar" role="group" aria-label="Map Layers">
+            <button type="button" class="layer-toggle active" data-layer="traffic" aria-pressed="true">
+              <span class="layer-dot" style="background: #2563eb;"></span>
+              <span>Traffic</span>
+            </button>
+            <button type="button" class="layer-toggle active" data-layer="air_quality" aria-pressed="true">
+              <span class="layer-dot" style="background: #22a06b;"></span>
+              <span>Air Quality</span>
+            </button>
+            <button type="button" class="layer-toggle active" data-layer="waste" aria-pressed="true">
+              <span class="layer-dot" style="background: #f97316;"></span>
+              <span>Waste Management</span>
+            </button>
+            <button type="button" class="layer-toggle active" data-layer="water" aria-pressed="true">
+              <span class="layer-dot" style="background: #0ea5e9;"></span>
+              <span>Water Management</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="city-map-grid">
+          <!-- Interactive Leaflet OpenStreetMap -->
+          <section class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#14213D" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                </svg>
+                <h2 class="panel-title">Nagpur Live Geospatial View</h2>
+              </div>
+              <span id="map-sync-status" class="layer-badge-na">Loading Nagpur data...</span>
+            </div>
+
+            <div class="city-map-frame">
+              <div id="full-nagpur-map" aria-label="Interactive Leaflet OpenStreetMap of Nagpur"></div>
+              <div class="map-legend" aria-label="Traffic condition legend">
+                <span class="legend-item">
+                  <span class="legend-dot smooth"></span> Smooth
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot moderate"></span> Moderate
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot heavy"></span> Heavy
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Map Information Panel -->
+          <aside class="panel-card info-panel-card" aria-label="Map Information Panel">
+            <div class="panel-header" style="margin-bottom: 0;">
+              <div class="panel-title-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <h2 class="panel-title">Map Information Panel</h2>
+              </div>
+            </div>
+
+            <div id="selected-location-box" class="selected-location-box">
+              <div id="selected-location-title" class="selected-location-title">
+                Nagpur City Center (Zero Mile)
+              </div>
+              <div id="selected-location-meta" class="selected-location-meta">
+                Click any available marker on the Nagpur map to inspect live readings, source, and timestamp.
+              </div>
+            </div>
+
+            <div id="layer-status-list" class="layer-status-list">
+              <!-- Populated dynamically by city_map.js -->
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/city_map.js') }}"></script>
+  </body>
+</html>

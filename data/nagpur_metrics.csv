@@ -1,0 +1,121 @@
+date,city,state,location_scope,metric,value,unit,data_type,source,is_real_data,status
+2026-11-07,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,87.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-07,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,54.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-07,Nagpur,Maharashtra,City-wide sample,waste_collected,388.0,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-07,Nagpur,Maharashtra,City-wide sample,water_consumption,504.0,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-08,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,90.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-08,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,58.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-08,Nagpur,Maharashtra,City-wide sample,waste_collected,394.4,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-08,Nagpur,Maharashtra,City-wide sample,water_consumption,506.6,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-09,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,88.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-09,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,73.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-09,Nagpur,Maharashtra,City-wide sample,waste_collected,440.5,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-09,Nagpur,Maharashtra,City-wide sample,water_consumption,507.7,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-10,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,91.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-10,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,76.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-10,Nagpur,Maharashtra,City-wide sample,waste_collected,446.1,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-10,Nagpur,Maharashtra,City-wide sample,water_consumption,507.0,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-11,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,93.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-11,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,78.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-11,Nagpur,Maharashtra,City-wide sample,waste_collected,451.0,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-11,Nagpur,Maharashtra,City-wide sample,water_consumption,504.4,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-12,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,94.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-12,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,78.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-12,Nagpur,Maharashtra,City-wide sample,waste_collected,454.9,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-12,Nagpur,Maharashtra,City-wide sample,water_consumption,500.0,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-13,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,95.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-13,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,77.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-13,Nagpur,Maharashtra,City-wide sample,waste_collected,457.8,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-13,Nagpur,Maharashtra,City-wide sample,water_consumption,493.9,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-14,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,100.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-14,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,63.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-14,Nagpur,Maharashtra,City-wide sample,waste_collected,419.5,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-14,Nagpur,Maharashtra,City-wide sample,water_consumption,486.6,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-15,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,99.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-15,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,60.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-15,Nagpur,Maharashtra,City-wide sample,waste_collected,420.0,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-15,Nagpur,Maharashtra,City-wide sample,water_consumption,478.5,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-16,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,93.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-16,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,69.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-16,Nagpur,Maharashtra,City-wide sample,waste_collected,459.2,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-16,Nagpur,Maharashtra,City-wide sample,water_consumption,470.3,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-17,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,91.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-17,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,65.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-17,Nagpur,Maharashtra,City-wide sample,waste_collected,457.1,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-17,Nagpur,Maharashtra,City-wide sample,water_consumption,462.6,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-18,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,88.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-18,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,61.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-18,Nagpur,Maharashtra,City-wide sample,waste_collected,453.9,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-18,Nagpur,Maharashtra,City-wide sample,water_consumption,456.1,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-19,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,86.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-19,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,58.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-19,Nagpur,Maharashtra,City-wide sample,waste_collected,449.6,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-19,Nagpur,Maharashtra,City-wide sample,water_consumption,451.1,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-20,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,83.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-20,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,56.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-20,Nagpur,Maharashtra,City-wide sample,waste_collected,444.5,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-20,Nagpur,Maharashtra,City-wide sample,water_consumption,448.2,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-21,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,85.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-21,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,42.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-21,Nagpur,Maharashtra,City-wide sample,waste_collected,398.7,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-21,Nagpur,Maharashtra,City-wide sample,water_consumption,447.5,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-22,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,82.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-22,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,42.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-22,Nagpur,Maharashtra,City-wide sample,waste_collected,392.5,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-22,Nagpur,Maharashtra,City-wide sample,water_consumption,449.0,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-23,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,74.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-23,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,55.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-23,Nagpur,Maharashtra,City-wide sample,waste_collected,426.1,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-23,Nagpur,Maharashtra,City-wide sample,water_consumption,452.5,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-24,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,72.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-24,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,57.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-24,Nagpur,Maharashtra,City-wide sample,waste_collected,419.8,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-24,Nagpur,Maharashtra,City-wide sample,water_consumption,457.7,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-25,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,70.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-25,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,60.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-25,Nagpur,Maharashtra,City-wide sample,waste_collected,413.8,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-25,Nagpur,Maharashtra,City-wide sample,water_consumption,464.1,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-26,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,69.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-26,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,64.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-26,Nagpur,Maharashtra,City-wide sample,waste_collected,408.4,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-26,Nagpur,Maharashtra,City-wide sample,water_consumption,471.1,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-27,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,69.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-27,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,68.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-27,Nagpur,Maharashtra,City-wide sample,waste_collected,403.8,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-27,Nagpur,Maharashtra,City-wide sample,water_consumption,478.3,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-28,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,75.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-28,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,60.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-28,Nagpur,Maharashtra,City-wide sample,waste_collected,360.1,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-28,Nagpur,Maharashtra,City-wide sample,water_consumption,484.9,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-29,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,76.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-29,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,63.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-29,Nagpur,Maharashtra,City-wide sample,waste_collected,357.5,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-29,Nagpur,Maharashtra,City-wide sample,water_consumption,490.7,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-30,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,73.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-30,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,77.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-30,Nagpur,Maharashtra,City-wide sample,waste_collected,396.2,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-11-30,Nagpur,Maharashtra,City-wide sample,water_consumption,495.2,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-01,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,75.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-01,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,78.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-01,Nagpur,Maharashtra,City-wide sample,waste_collected,396.1,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-01,Nagpur,Maharashtra,City-wide sample,water_consumption,498.4,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-02,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,78.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-02,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,78.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-02,Nagpur,Maharashtra,City-wide sample,waste_collected,397.3,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-02,Nagpur,Maharashtra,City-wide sample,water_consumption,500.2,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-03,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,81.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-03,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,76.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-03,Nagpur,Maharashtra,City-wide sample,waste_collected,399.7,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-03,Nagpur,Maharashtra,City-wide sample,water_consumption,500.6,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-04,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,84.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-04,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,74.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-04,Nagpur,Maharashtra,City-wide sample,waste_collected,403.3,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-04,Nagpur,Maharashtra,City-wide sample,water_consumption,500.0,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-05,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,92.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-05,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,59.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-05,Nagpur,Maharashtra,City-wide sample,waste_collected,367.8,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-05,Nagpur,Maharashtra,City-wide sample,water_consumption,498.6,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-06,Nagpur,Maharashtra,City-wide sample,air_quality_aqi,95.0,AQI index,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-06,Nagpur,Maharashtra,City-wide sample,traffic_congestion_index,55.0,index (0-100),SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-06,Nagpur,Maharashtra,City-wide sample,waste_collected,373.1,tonnes/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY
+2026-12-06,Nagpur,Maharashtra,City-wide sample,water_consumption,496.8,ML/day,SYNTHETIC_DEMO,Generated sample data - not an official source,False,DEMO_ONLY

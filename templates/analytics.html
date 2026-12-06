@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics — UrbanPulse AI</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+  </head>
+  <body>
+    {% set active_page = 'analytics' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <div class="page-header-row">
+          <div>
+            <h1 class="welcome-title">Analytics — Nagpur</h1>
+            <p class="welcome-subtitle">
+              Historical trends and verified measurements for Nagpur, Maharashtra.
+            </p>
+          </div>
+
+          <div>
+            <div class="analytics-filter-bar" role="group" aria-label="Date Range Filter">
+              <button type="button" class="filter-pill-btn" data-range="today">Today</button>
+              <button type="button" class="filter-pill-btn active" data-range="7d">Last 7 Days</button>
+              <button type="button" class="filter-pill-btn" data-range="30d">Last 30 Days</button>
+              <button type="button" class="filter-pill-btn" data-range="custom">Custom Date Range</button>
+            </div>
+
+            <div id="custom-date-box" class="custom-date-box">
+              <input type="date" id="custom-start" class="date-input" aria-label="Start Date" />
+              <span style="font-size: 12.5px; color: #64748b;">to</span>
+              <input type="date" id="custom-end" class="date-input" aria-label="End Date" />
+              <button type="button" id="apply-custom-date" class="apply-date-btn">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Four Analytics Overview Cards -->
+        <section class="stats-grid" aria-label="Nagpur Analytics Overview">
+          <article class="stat-card">
+            <div class="stat-main">
+              <div class="stat-icon blue" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99ZM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16Zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5ZM5 11l1.5-4.5h11L19 11H5Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Traffic Analysis</div>
+                <div id="ov-traffic-val" class="stat-value" style="font-size: 20px;">--</div>
+                <div id="ov-traffic-sub" class="stat-status neutral">Loading...</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-main">
+              <div class="stat-icon green" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Air Quality Analysis</div>
+                <div id="ov-aqi-val" class="stat-value" style="font-size: 20px;">--</div>
+                <div id="ov-aqi-sub" class="stat-status green">Loading...</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-main">
+              <div class="stat-icon orange" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12ZM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Waste Management Analysis</div>
+                <div id="ov-waste-val" class="stat-value" style="font-size: 20px;">--</div>
+                <div id="ov-waste-sub" class="stat-status neutral">Loading...</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-main">
+              <div class="stat-icon blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="stat-label">Water Usage Analysis</div>
+                <div id="ov-water-val" class="stat-value" style="font-size: 20px;">--</div>
+                <div id="ov-water-sub" class="stat-status neutral">Loading...</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Four Chart.js Analytics Cards -->
+        <section class="analytics-charts-grid" aria-label="Historical City Analytics Charts">
+          <!-- 1. Traffic Trends -->
+          <article class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Traffic Trends</h2>
+              <span id="badge-traffic" class="layer-badge-na">Checking...</span>
+            </div>
+            <div id="wrap-traffic" class="analytics-chart-wrap">
+              <canvas id="chart-traffic"></canvas>
+            </div>
+            <div id="meta-traffic" class="source-caption"></div>
+          </article>
+
+          <!-- 2. Air Quality Trends -->
+          <article class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Air Quality Trends (AQI, PM2.5, PM10)</h2>
+              <span id="badge-aqi" class="layer-badge-na">Checking...</span>
+            </div>
+            <div id="wrap-aqi" class="analytics-chart-wrap">
+              <canvas id="chart-aqi"></canvas>
+            </div>
+            <div id="meta-aqi" class="source-caption"></div>
+          </article>
+
+          <!-- 3. Waste Management Analytics -->
+          <article class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Waste Management Analytics</h2>
+              <span id="badge-waste" class="layer-badge-na">Checking...</span>
+            </div>
+            <div id="wrap-waste" class="analytics-chart-wrap">
+              <canvas id="chart-waste"></canvas>
+            </div>
+            <div id="meta-waste" class="source-caption"></div>
+          </article>
+
+          <!-- 4. Water Usage Analytics -->
+          <article class="panel-card">
+            <div class="panel-header">
+              <h2 class="panel-title">Water Usage Analytics</h2>
+              <span id="badge-water" class="layer-badge-na">Checking...</span>
+            </div>
+            <div id="wrap-water" class="analytics-chart-wrap">
+              <canvas id="chart-water"></canvas>
+            </div>
+            <div id="meta-water" class="source-caption"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+  </body>
+</html>
