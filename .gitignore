@@ -7,3 +7,6 @@ urbanpulse.db
 # Node / Vite
 node_modules/
 dist/
+
+# Pytest cache
+.pytest_cache/

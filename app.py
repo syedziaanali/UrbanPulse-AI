@@ -32,7 +32,9 @@ from services.nagpur_data import (
 )
 from services.google_traffic_service import NAGPUR_ROADS, fetch_road_traffic
 from services.live_traffic import get_google_maps_js_key, get_live_nagpur_traffic
+from services.openclaw_bridge import execute_openclaw_action, get_openclaw_manifest
 from services.prediction import generate_nagpur_prediction, get_recent_predictions
+from services.rag_service import answer_with_rag, get_rag_status
 from services.traffic_prediction import predict_traffic
 from services.air_quality_prediction import predict_air_quality
 from services.waste_prediction import predict_waste
@@ -854,6 +856,57 @@ def api_weather():
         return jsonify({'error': 'Authentication required'}), 401
 
     return jsonify(get_nagpur_weather_and_aqi())
+
+
+# ---------------------------------------------------------------------------
+# Practical RAG & OpenClaw Agent Bridge APIs (Nagpur)
+# ---------------------------------------------------------------------------
+def _is_authorized_for_agent_api() -> bool:
+    if 'user_id' in session:
+        return True
+    configured_token = (os.environ.get('OPENCLAW_API_TOKEN') or '').strip()
+    provided_token = (request.headers.get('X-OpenClaw-Token') or '').strip()
+    return bool(configured_token and provided_token and configured_token == provided_token)
+
+
+@app.route('/api/rag/status')
+def api_rag_status():
+    if not _is_authorized_for_agent_api():
+        return jsonify({'error': 'Authentication required'}), 401
+    return jsonify(get_rag_status(DB_PATH))
+
+
+@app.route('/api/rag/query', methods=['POST'])
+def api_rag_query():
+    if not _is_authorized_for_agent_api():
+        return jsonify({'error': 'Authentication required'}), 401
+    payload = request.get_json(silent=True) or {}
+    query = (payload.get('query') or payload.get('question') or '').strip()
+    if not query:
+        return jsonify({'error': 'Query text is required.'}), 400
+    try:
+        top_k = max(1, min(int(payload.get('top_k', 3)), 6))
+    except (TypeError, ValueError):
+        top_k = 3
+    return jsonify(answer_with_rag(query, db_path=DB_PATH, top_k=top_k))
+
+
+@app.route('/api/openclaw/tools')
+def api_openclaw_tools():
+    if not _is_authorized_for_agent_api():
+        return jsonify({'error': 'Authentication required'}), 401
+    return jsonify(get_openclaw_manifest())
+
+
+@app.route('/api/openclaw/execute', methods=['POST'])
+def api_openclaw_execute():
+    if not _is_authorized_for_agent_api():
+        return jsonify({'error': 'Authentication required'}), 401
+    payload = request.get_json(silent=True) or {}
+    action = (payload.get('action') or '').strip()
+    params = payload.get('params') or {}
+    body, status_code = execute_openclaw_action(action, params, DB_PATH)
+    return jsonify(body), status_code
 
 
 init_db()

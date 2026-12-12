@@ -1,0 +1,51 @@
+{
+  "name": "urbanpulse-ai-nagpur",
+  "version": "1.0.0",
+  "description": "OpenClaw agent skill integration for UrbanPulse AI — Nagpur Smart City Intelligence Platform.",
+  "city_scope": "Nagpur, Maharashtra, India",
+  "auth": {
+    "type": "session_or_header_token",
+    "header": "X-OpenClaw-Token",
+    "env_var": "OPENCLAW_API_TOKEN"
+  },
+  "endpoints": {
+    "list_tools": "GET /api/openclaw/tools",
+    "execute_tool": "POST /api/openclaw/execute"
+  },
+  "actions": [
+    {
+      "name": "get_city_metrics",
+      "description": "Return latest Nagpur KPIs (traffic, AQI, waste, water).",
+      "params": {}
+    },
+    {
+      "name": "query_rag",
+      "description": "Run RAG retrieval over Nagpur knowledge base and live DB aggregates.",
+      "params": {
+        "query": "string (required)",
+        "top_k": "integer (optional, default 3)"
+      }
+    },
+    {
+      "name": "run_prediction",
+      "description": "Run Nagpur ML forecasting for traffic, air_quality, waste, or water.",
+      "params": {
+        "category": "traffic | air_quality | waste | water",
+        "location": "string (optional, default Nagpur (City-wide))",
+        "horizon": "string (optional)"
+      }
+    },
+    {
+      "name": "get_traffic_routes",
+      "description": "Fetch Google Routes API traffic status for Nagpur corridors.",
+      "params": {
+        "road": "string (optional, default all)"
+      }
+    },
+    {
+      "name": "get_complaints_summary",
+      "description": "Get aggregated Nagpur complaint counts by status.",
+      "params": {}
+    }
+  ]
+}

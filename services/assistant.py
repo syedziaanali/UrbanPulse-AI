@@ -15,6 +15,7 @@ from pathlib import Path
 
 from services.nagpur_data import get_dashboard_metrics
 from services.prediction import get_recent_predictions
+from services.rag_service import retrieve_context
 
 
 def _load_db_context(db_path: Path | None) -> dict:
@@ -108,13 +109,22 @@ def generate_city_insight(question: str, db_path: Path | None = None) -> dict:
             'timestamp': datetime.now().strftime('%I:%M %p'),
         }
 
+    # Retrieve grounded Nagpur context via TF-IDF RAG pipeline
+    rag_result = retrieve_context(prompt, db_path=db_path, top_k=3)
+    citations = [
+        {'source': r['source'], 'title': r['title'], 'score': r['similarity_score']}
+        for r in rag_result.get('results', [])
+    ]
+    ctx['rag_retrieved'] = rag_result.get('results', [])
+
     # Try external LLM first if API key is configured
     llm_reply = _call_external_llm(prompt, ctx)
     if llm_reply:
         return {
             'reply': llm_reply,
             'city': 'Nagpur',
-            'source': 'Connected LLM API (grounded in Nagpur DB)',
+            'source': 'Connected LLM API (RAG-grounded in Nagpur DB)',
+            'citations': citations,
             'timestamp': datetime.now().strftime('%I:%M %p'),
         }
 
