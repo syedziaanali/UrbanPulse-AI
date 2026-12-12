@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Center — UrbanPulse AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}" />
+  </head>
+  <body>
+    {% set active_page = 'prediction_center' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <section class="welcome-block" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h1 class="welcome-title">AI Prediction Center — Nagpur</h1>
+            <p class="welcome-subtitle">
+              Multi-parameter ML forecasting for Traffic, Air Quality, Waste Management, and Water Usage using chronological validation.
+            </p>
+          </div>
+          <span id="pred-quality-badge" class="status-pill status-under_review" style="white-space:nowrap;">Checking dataset...</span>
+        </section>
+
+        <!-- 4 Selectable Prediction Categories -->
+        <section class="pred-category-tabs" aria-label="Prediction Categories">
+          <button type="button" class="pred-tab active" data-category="traffic">
+            <span class="pred-tab-dot" style="background:#2563EB;"></span>
+            <span>
+              <strong>Traffic</strong>
+              <small>15–60 min forecast</small>
+            </span>
+          </button>
+          <button type="button" class="pred-tab" data-category="air_quality">
+            <span class="pred-tab-dot" style="background:#22A06B;"></span>
+            <span>
+              <strong>Air Quality</strong>
+              <small>1–24 hour forecast</small>
+            </span>
+          </button>
+          <button type="button" class="pred-tab" data-category="waste">
+            <span class="pred-tab-dot" style="background:#F97316;"></span>
+            <span>
+              <strong>Waste Management</strong>
+              <small>1–7 day forecast</small>
+            </span>
+          </button>
+          <button type="button" class="pred-tab" data-category="water">
+            <span class="pred-tab-dot" style="background:#0EA5E9;"></span>
+            <span>
+              <strong>Water Usage</strong>
+              <small>1 hour–7 day forecast</small>
+            </span>
+          </button>
+        </section>
+
+        <!-- Controls Panel -->
+        <section class="panel-card" style="margin-top: 14px;">
+          <div class="controls-row">
+            <div class="form-field">
+              <label for="pred-location" class="form-label">Nagpur Location / Road / Zone</label>
+              <select id="pred-location" class="form-control"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="pred-horizon" class="form-label">Prediction Period</label>
+              <select id="pred-horizon" class="form-control"></select>
+            </div>
+
+            <button type="button" id="generate-pred-btn" class="btn-primary">
+              Generate Prediction
+            </button>
+          </div>
+        </section>
+
+        <div id="pred-error" class="alert-banner error" style="display: none; margin-top: 14px;"></div>
+
+        <!-- Current Conditions & Forecast Summary -->
+        <section id="pred-stats" class="pred-stats-row" style="display: none;">
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Current Condition</div>
+              <div id="pred-current-val" class="stat-value" style="font-size: 22px;">--</div>
+              <div id="pred-current-status" class="stat-status neutral">--</div>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Forecast End-Point</div>
+              <div id="pred-next-val" class="stat-value" style="font-size: 22px;">--</div>
+              <div id="pred-next-date" class="stat-status neutral">--</div>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Model Error (MAE / RMSE)</div>
+              <div id="pred-mae-rmse" class="stat-value" style="font-size: 20px;">--</div>
+              <div id="pred-holdout-info" class="stat-status neutral">Chronological holdout</div>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">R² / Accuracy</div>
+              <div id="pred-r2-acc" class="stat-value" style="font-size: 20px;">--</div>
+              <div id="pred-samples" class="stat-status green">--</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Historical vs Future Forecast Charts -->
+        <section class="panel-card" style="margin-top: 18px;">
+          <div class="panel-header">
+            <div>
+              <h2 id="pred-chart-title" class="panel-title">Historical Data vs. Future Forecast</h2>
+              <p id="pred-model-info" style="font-size: 12px; color: #64748b; margin-top: 2px;">
+                Select a category and click Generate Prediction to run the ML model.
+              </p>
+            </div>
+            <span id="pred-trend-pill" class="status-pill status-submitted">Actual vs Predicted</span>
+          </div>
+
+          <div class="pred-dual-charts">
+            <div>
+              <h3 class="pred-subchart-title">Historical Readings (Last 30 Days)</h3>
+              <div class="pred-chart-wrap" style="height: 260px;">
+                <canvas id="historical-chart"></canvas>
+              </div>
+            </div>
+            <div>
+              <h3 class="pred-subchart-title">Future Forecast with 95% Interval</h3>
+              <div class="pred-chart-wrap" style="height: 260px;">
+                <canvas id="forecast-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI-Generated Insight -->
+          <div id="pred-advisory" class="alert-banner success" style="display: none; margin-top: 16px; margin-bottom: 0;"></div>
+
+          <!-- Extra Category Details (Pollutants / Speed / Demand) -->
+          <div id="pred-extra-details" class="pred-extra-grid" style="display: none; margin-top: 14px;"></div>
+
+          <!-- Honest Data Limitations / Demo Notices -->
+          <ul id="pred-limitations" class="pred-limitations-list" style="display: none;"></ul>
+
+          <div id="pred-meta" class="source-caption"></div>
+        </section>
+
+        <!-- Saved Prediction History -->
+        <section class="panel-card" style="margin-top: 18px;">
+          <div class="panel-header" style="margin-bottom: 4px;">
+            <h2 class="panel-title">Saved Prediction History</h2>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Generated</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Horizon</th>
+                  <th>First Forecast</th>
+                  <th>MAE / RMSE / R²</th>
+                  <th>Data Status</th>
+                </tr>
+              </thead>
+              <tbody id="pred-history-body">
+                <tr>
+                  <td colspan="7" style="color: #64748b; text-align: center;">Loading saved predictions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/prediction_center.js') }}"></script>
+  </body>
+</html>

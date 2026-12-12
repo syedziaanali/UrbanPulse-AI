@@ -17,7 +17,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = BASE_DIR / 'urbanpulse.db'
-METRICS_CSV_PATH = BASE_DIR / 'data' / 'nagpur_metrics.csv'
+METRICS_CSV_PATH = BASE_DIR / 'data' / 'nagpur_metrics_expanded.csv'
 DEFAULT_RESOURCE_ID = '3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69'
 DEFAULT_CITY = 'Nagpur'
 
@@ -169,7 +169,7 @@ def get_dashboard_metrics(csv_path: Path | None = None) -> dict:
             'delta': delta,
             'unit': latest['unit'],
             'date': latest['date'],
-            'source': f"{latest['source']} ({latest['status']})" if latest['status'] else latest['source'],
+            'source': latest['source'],
             'last7_values': [item['value'] for item in last7],
             'last7_labels': day_labels,
         }
@@ -518,7 +518,7 @@ def get_analytics_data(
         unavailable = {
             'available': False,
             'message': 'Data Currently Unavailable',
-            'source': 'nagpur_metrics.csv',
+            'source': 'nagpur_metrics_expanded.csv',
             'last_updated': None,
         }
         return {
@@ -550,13 +550,13 @@ def get_analytics_data(
         status_text = (
             status_fn(latest['value'])
             if status_fn
-            else f"{latest['unit']} ({latest['status']})"
+            else f"{latest['unit']}"
         )
         return {
             'available': True,
             'value': f"{latest['value']}{unit_suffix}",
             'status': status_text,
-            'source': f"{latest['source']} ({latest['status']})",
+            'source': latest['source'],
             'last_updated': latest['date'],
             'labels': [r['date'] for r in items],
             'values': [r['value'] for r in items],
@@ -569,7 +569,7 @@ def get_analytics_data(
             'available': True,
             'value': f"{round(latest_aqi['value'])} AQI",
             'status': classify_cpcb_aqi(latest_aqi['value']),
-            'source': f"{latest_aqi['source']} ({latest_aqi['status']})",
+            'source': latest_aqi['source'],
             'last_updated': latest_aqi['date'],
             'labels': [r['date'] for r in aqi_items],
             'aqi': [r['value'] for r in aqi_items],

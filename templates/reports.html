@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports — UrbanPulse AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}" />
+  </head>
+  <body>
+    {% set active_page = 'reports' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <section class="welcome-block no-print">
+          <h1 class="welcome-title">Reports — Nagpur</h1>
+          <p class="welcome-subtitle">
+            Generate, preview, print, and export structured reports from Nagpur records.
+          </p>
+        </section>
+
+        <!-- Report Controls -->
+        <section class="panel-card no-print">
+          <div class="controls-row">
+            <div class="form-field">
+              <label for="rep-category" class="form-label">Report Category</label>
+              <select id="rep-category" class="form-control">
+                <option value="overall">Overall City Performance Report</option>
+                <option value="traffic">Traffic Report</option>
+                <option value="air_quality">Air Quality Report</option>
+                <option value="waste">Waste Management Report</option>
+                <option value="water">Water Usage Report</option>
+                <option value="complaints">Complaint Report</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="rep-range" class="form-label">Date Range Filter</label>
+              <select id="rep-range" class="form-control">
+                <option value="today">Today</option>
+                <option value="7d" selected>Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+                <option value="monthly">Monthly</option>
+                <option value="custom">Custom Date Range</option>
+              </select>
+            </div>
+
+            <button type="button" id="gen-report-btn" class="btn-primary">Generate Report</button>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a id="download-pdf-btn" href="#" class="btn-secondary">PDF</a>
+              <a id="download-csv-btn" href="#" class="btn-secondary">CSV</a>
+              <button type="button" id="print-report-btn" class="btn-secondary">Print</button>
+            </div>
+          </div>
+
+          <div id="rep-custom-box" class="custom-date-box">
+            <input type="date" id="rep-start" class="date-input" aria-label="Start Date" />
+            <span style="font-size: 12.5px; color: #64748b;">to</span>
+            <input type="date" id="rep-end" class="date-input" aria-label="End Date" />
+          </div>
+        </section>
+
+        <!-- Report Preview Area -->
+        <section id="report-preview" class="panel-card" style="margin-top: 18px;">
+          <div class="panel-header">
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #2563eb; margin-bottom: 4px;">
+                UrbanPulse AI • Smart City Intelligence
+              </div>
+              <h2 id="rep-title" class="panel-title" style="font-size: 20px;">Loading report...</h2>
+              <p id="rep-meta" style="font-size: 12.5px; color: #64748b; margin-top: 4px;"></p>
+            </div>
+          </div>
+
+          <div id="rep-sections"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+  </body>
+</html>

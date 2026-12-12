@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Assistant — UrbanPulse AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}" />
+  </head>
+  <body>
+    {% set active_page = 'ai_assistant' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <div class="page-header-row" style="margin-bottom: 14px;">
+          <div>
+            <h1 class="welcome-title">AI Assistant</h1>
+            <p class="welcome-subtitle">
+              Ask UrbanPulse AI about Nagpur metrics, trends, predictions, and registered complaints.
+            </p>
+          </div>
+          <button type="button" id="clear-chat-btn" class="btn-danger-soft">
+            Clear Conversation
+          </button>
+        </div>
+
+        <div class="chat-shell">
+          <!-- Main Chat Panel -->
+          <section class="panel-card chat-card">
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+              <div class="chat-bubble assistant">
+                Hello <strong>{{ user.first_name }}</strong>! I am the UrbanPulse AI Assistant for <strong>Nagpur</strong>.
+                Ask me about current AQI, traffic index, waste collection, water usage, forecasts, or complaints.
+                <div class="chat-bubble-meta">UrbanPulse AI • Grounded in Nagpur Database</div>
+              </div>
+            </div>
+
+            <div id="chat-loading" style="display: none; font-size: 12.5px; color: #2563eb; padding: 4px 8px;">
+              UrbanPulse AI is analyzing Nagpur records...
+            </div>
+
+            <form id="chat-form" class="chat-composer">
+              <input
+                type="text"
+                id="chat-input"
+                class="form-control"
+                placeholder="Ask anything about Nagpur..."
+                autocomplete="off"
+              />
+              <button type="submit" id="chat-send-btn" class="btn-primary">Send</button>
+            </form>
+          </section>
+
+          <!-- Suggested Questions Sidebar -->
+          <aside class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 12px;">Suggested Questions</h2>
+            <div class="suggested-list">
+              <button type="button" class="suggested-btn">What is the current AQI in Nagpur?</button>
+              <button type="button" class="suggested-btn">How is traffic in Nagpur?</button>
+              <button type="button" class="suggested-btn">What are the latest waste collection updates?</button>
+              <button type="button" class="suggested-btn">What is the current water usage?</button>
+              <button type="button" class="suggested-btn">Which areas need attention?</button>
+              <button type="button" class="suggested-btn">Show me the city's recent trends.</button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ai_assistant.js') }}"></script>
+  </body>
+</html>

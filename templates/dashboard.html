@@ -120,6 +120,7 @@
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5Z" />
                   </svg>
                   <h2 class="panel-title">Live City Map</h2>
+                  <span id="traffic-status-badge" class="traffic-status-badge is-unavailable">Checking traffic...</span>
                 </div>
                 <button type="button" id="toggle-full-map" class="view-full-map-btn">
                   View Full Map &rarr;
@@ -127,17 +128,63 @@
               </div>
 
               <div class="map-frame">
-                <div id="nagpur-map" aria-label="Interactive OpenStreetMap of Nagpur showing live traffic corridors"></div>
+                <div id="nagpur-map" aria-label="Interactive Nagpur map showing real-time traffic when provider data is available"></div>
+
+                <!-- Compact Map Controls Panel -->
+                <div class="map-controls-panel" aria-label="Map traffic controls">
+                  <select id="ctrl-road-select" class="map-road-select" aria-label="Select Nagpur road">
+                    <option value="all">All 6 Major Roads</option>
+                    <option value="wardha_road">Wardha Road</option>
+                    <option value="central_avenue">Central Avenue Road</option>
+                    <option value="hingna_road">Hingna Road</option>
+                    <option value="kamptee_road">Kamptee Road</option>
+                    <option value="amravati_road">Amravati Road</option>
+                    <option value="ring_road">Nagpur Ring Road</option>
+                  </select>
+                  <button type="button" id="ctrl-toggle-traffic" class="map-ctrl-btn is-active" title="Toggle Traffic Overlay">Traffic ON</button>
+                  <button type="button" id="ctrl-zoom-in" class="map-ctrl-btn" title="Zoom In">+</button>
+                  <button type="button" id="ctrl-zoom-out" class="map-ctrl-btn" title="Zoom Out">&minus;</button>
+                  <button type="button" id="ctrl-locate" class="map-ctrl-btn" title="Current Location">Locate</button>
+                  <button type="button" id="ctrl-refresh-traffic" class="map-ctrl-btn" title="Refresh Traffic">Refresh</button>
+                </div>
+
                 <div class="map-legend" aria-label="Traffic status legend">
                   <span class="legend-item">
-                    <span class="legend-dot smooth"></span> Smooth
+                    <span class="legend-dot smooth"></span> Normal
                   </span>
                   <span class="legend-item">
-                    <span class="legend-dot moderate"></span> Moderate
+                    <span class="legend-dot heavy-orange"></span> Slow
                   </span>
                   <span class="legend-item">
-                    <span class="legend-dot heavy"></span> Heavy
+                    <span class="legend-dot heavy"></span> Traffic Jam
                   </span>
+                </div>
+              </div>
+
+              <!-- Honest Traffic Availability & Provider Info Bar -->
+              <div id="traffic-provider-bar" class="traffic-provider-bar">
+                <span id="traffic-message">Loading Google Routes API traffic for Nagpur...</span>
+                <span id="traffic-updated-meta"></span>
+              </div>
+              <div class="traffic-limitation-note">
+                Google Routes API provides traffic for requested routes only, not every road in Nagpur.
+              </div>
+
+              <!-- Selected Road / Route Info Panel (shown only when real provider route selected) -->
+              <div id="route-info-panel" class="route-info-panel" hidden>
+                <div class="route-info-head">
+                  <strong id="route-info-name">--</strong>
+                  <button type="button" id="route-info-close" class="route-info-close" aria-label="Close route info">&times;</button>
+                </div>
+                <div class="route-info-grid">
+                  <div><span>Condition</span><strong id="route-info-cond">--</strong></div>
+                  <div><span>Est. Travel Time</span><strong id="route-info-dur">--</strong></div>
+                  <div><span>Normal Time</span><strong id="route-info-normal">--</strong></div>
+                  <div><span>Traffic Delay</span><strong id="route-info-delay">--</strong></div>
+                </div>
+                <div class="route-info-meta">
+                  <span id="route-info-source">Source: --</span>
+                  <span id="route-info-updated">Updated: --</span>
                 </div>
               </div>
             </section>
@@ -305,6 +352,7 @@
     ></script>
     <script>
       window.DASHBOARD_METRICS = {{ metrics | tojson }};
+      window.GOOGLE_MAPS_JS_API_KEY = {{ google_maps_js_key | tojson }};
     </script>
     <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
     <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>

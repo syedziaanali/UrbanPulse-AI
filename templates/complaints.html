@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complaints — UrbanPulse AI</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}" />
+  </head>
+  <body>
+    {% set active_page = 'complaints' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <div class="page-header-row" style="margin-bottom: 16px;">
+          <div>
+            <h1 class="welcome-title">Complaints — Nagpur</h1>
+            <p class="welcome-subtitle">
+              Submit, track, and manage civic complaints within Nagpur, Maharashtra.
+            </p>
+          </div>
+          {% if is_admin %}
+          <span class="status-pill status-assigned">Admin Mode Active</span>
+          {% endif %}
+        </div>
+
+        <div id="complaint-alert" class="alert-banner" style="display: none;"></div>
+
+        <div class="complaints-grid">
+          <!-- Submit Complaint Form -->
+          <section class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 14px;">Submit a Complaint</h2>
+            <form id="complaint-form" enctype="multipart/form-data">
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label for="c-title" class="form-label">Complaint Title</label>
+                  <input id="c-title" name="title" type="text" required class="form-control" placeholder="e.g., Street light outage near Sitabuldi" />
+                </div>
+
+                <div class="form-field">
+                  <label for="c-category" class="form-label">Category</label>
+                  <select id="c-category" name="category" class="form-control" required>
+                    <option value="Traffic Issues">Traffic Issues</option>
+                    <option value="Garbage / Waste">Garbage / Waste</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Air Pollution">Air Pollution</option>
+                    <option value="Road Damage">Road Damage</option>
+                    <option value="Street Lights">Street Lights</option>
+                    <option value="Drainage Issues">Drainage Issues</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="c-datetime" class="form-label">Date &amp; Time</label>
+                  <input id="c-datetime" name="incident_datetime" type="datetime-local" required class="form-control" />
+                </div>
+
+                <div class="form-field full">
+                  <label for="c-description" class="form-label">Description</label>
+                  <textarea id="c-description" name="description" rows="3" required class="form-control" placeholder="Describe the civic issue clearly..."></textarea>
+                </div>
+
+                <div class="form-field full">
+                  <label for="c-location" class="form-label">Location / Address (Nagpur)</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input id="c-location" name="location" type="text" required class="form-control" placeholder="Ward, Landmark or Road in Nagpur" />
+                    <button type="button" id="detect-gps-btn" class="btn-secondary" style="white-space: nowrap;">Detect GPS</button>
+                  </div>
+                  <input type="hidden" id="c-lat" name="latitude" />
+                  <input type="hidden" id="c-lon" name="longitude" />
+                  <div id="complaint-picker-map" class="complaint-map-mini" aria-label="Pick Nagpur complaint location"></div>
+                  <span id="gps-status" style="font-size: 11.5px; color: #64748b;">Click on the Nagpur map or press Detect GPS to pin coordinates.</span>
+                </div>
+
+                <div class="form-field full">
+                  <label for="c-photo" class="form-label">Upload Photograph (Optional, PNG/JPG/WEBP, max 5MB)</label>
+                  <input id="c-photo" name="photo" type="file" accept=".png,.jpg,.jpeg,.webp" class="form-control" />
+                </div>
+
+                <div class="form-field full">
+                  <button type="submit" id="submit-complaint-btn" class="btn-primary" style="width: 100%;">
+                    Submit Complaint
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- Complaint Tracking & Admin Table -->
+          <section class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap;">
+              <h2 class="panel-title">
+                {% if is_admin %}All Registered Complaints (Admin){% else %}Your Complaint Tracking{% endif %}
+              </h2>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <select id="filter-category" class="form-control" style="width: auto; padding: 6px 10px; font-size: 12.5px;">
+                  <option value="">All Categories</option>
+                  <option value="Traffic Issues">Traffic Issues</option>
+                  <option value="Garbage / Waste">Garbage / Waste</option>
+                  <option value="Water Supply">Water Supply</option>
+                  <option value="Air Pollution">Air Pollution</option>
+                  <option value="Road Damage">Road Damage</option>
+                  <option value="Street Lights">Street Lights</option>
+                  <option value="Drainage Issues">Drainage Issues</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select id="filter-status" class="form-control" style="width: auto; padding: 6px 10px; font-size: 12.5px;">
+                  <option value="">All Statuses</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="complaints-tbody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: #64748b;">Loading complaints...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Complaint Detail & Admin Update Modal -->
+    <div id="complaint-modal" class="complaint-detail-modal" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="panel-header">
+          <h2 id="modal-c-title" class="panel-title">Complaint Details</h2>
+          <button type="button" id="close-c-modal" class="btn-secondary" style="padding: 5px 11px;">Close</button>
+        </div>
+        <div id="modal-c-body" style="font-size: 13.5px; line-height: 1.6; color: #14213d;"></div>
+
+        {% if is_admin %}
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+          <h3 class="form-label" style="margin-bottom: 10px; font-size: 13.5px;">Admin Status Update</h3>
+          <form id="admin-update-form" class="form-grid">
+            <input type="hidden" id="admin-c-id" />
+            <div class="form-field">
+              <label for="admin-status" class="form-label">New Status</label>
+              <select id="admin-status" class="form-control">
+                <option value="Submitted">Submitted</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="admin-remarks" class="form-label">Resolution Remarks</label>
+              <textarea id="admin-remarks" rows="2" class="form-control" placeholder="Add status or resolution remarks..."></textarea>
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn-primary">Update Complaint Status</button>
+            </div>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <script>
+      window.IS_ADMIN = {{ 'true' if is_admin else 'false' }};
+    </script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/complaints.js') }}"></script>
+  </body>
+</html>

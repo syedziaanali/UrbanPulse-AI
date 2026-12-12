@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — UrbanPulse AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}" />
+  </head>
+  <body>
+    {% set active_page = 'settings' %}
+    {% include '_sidebar.html' %}
+
+    <div class="main-shell">
+      {% include '_topbar.html' %}
+
+      <main class="workspace">
+        <section class="welcome-block">
+          <h1 class="welcome-title">Settings</h1>
+          <p class="welcome-subtitle">Manage your UrbanPulse AI profile, security, notifications, and preferences.</p>
+        </section>
+
+        <div id="settings-alert" class="alert-banner" style="display: none;"></div>
+
+        <div class="settings-grid">
+          <!-- A. Profile Settings -->
+          <section class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 14px;">Profile Settings</h2>
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+              <div class="avatar-preview-lg" id="avatar-preview">
+                {% if user.avatar_path %}
+                <img src="{{ url_for('static', filename='uploads/avatars/' + user.avatar_path) }}" alt="{{ user.name }}" />
+                {% else %}
+                {{ user.initials }}
+                {% endif %}
+              </div>
+              <div>
+                <div style="font-weight: 700; color: #14213d;">{{ user.name }}</div>
+                <div style="font-size: 12.5px; color: #64748b;">{{ user.role }}</div>
+              </div>
+            </div>
+
+            <form id="profile-form" enctype="multipart/form-data" class="form-grid">
+              <div class="form-field full">
+                <label for="s-name" class="form-label">User Name</label>
+                <input id="s-name" name="name" type="text" required value="{{ user.name }}" class="form-control" />
+              </div>
+              <div class="form-field full">
+                <label for="s-email" class="form-label">Email Address</label>
+                <input id="s-email" name="email" type="email" required value="{{ user.email }}" class="form-control" />
+              </div>
+              <div class="form-field full">
+                <label for="s-avatar" class="form-label">Profile Picture (PNG/JPG/WEBP)</label>
+                <input id="s-avatar" name="avatar" type="file" accept=".png,.jpg,.jpeg,.webp" class="form-control" />
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn-primary">Save Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- B. Account Security -->
+          <section class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 14px;">Account Security</h2>
+            <form id="password-form" class="form-grid">
+              <div class="form-field full">
+                <label for="pw-current" class="form-label">Current Password</label>
+                <input id="pw-current" type="password" required class="form-control" />
+              </div>
+              <div class="form-field">
+                <label for="pw-new" class="form-label">New Password</label>
+                <input id="pw-new" type="password" required minlength="6" class="form-control" />
+              </div>
+              <div class="form-field">
+                <label for="pw-confirm" class="form-label">Confirm New Password</label>
+                <input id="pw-confirm" type="password" required minlength="6" class="form-control" />
+              </div>
+              <div class="form-field full" style="display: flex; flex-direction: row; gap: 10px;">
+                <button type="submit" class="btn-primary">Change Password</button>
+                <a href="{{ url_for('logout') }}" class="btn-danger-soft" style="text-decoration: none;">Logout</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- C. Notification Settings -->
+          <section class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 10px;">Notification Settings</h2>
+            <form id="prefs-form">
+              <div class="toggle-row">
+                <label for="n-complaints">Complaint Status Notifications</label>
+                <input id="n-complaints" type="checkbox" {% if settings.notif_complaints %}checked{% endif %} />
+              </div>
+              <div class="toggle-row">
+                <label for="n-aqi">Air Quality Alerts</label>
+                <input id="n-aqi" type="checkbox" {% if settings.notif_air_quality %}checked{% endif %} />
+              </div>
+              <div class="toggle-row">
+                <label for="n-traffic">Traffic Alerts</label>
+                <input id="n-traffic" type="checkbox" {% if settings.notif_traffic %}checked{% endif %} />
+              </div>
+              <div class="toggle-row">
+                <label for="n-water">Water Supply Alerts</label>
+                <input id="n-water" type="checkbox" {% if settings.notif_water %}checked{% endif %} />
+              </div>
+              <div class="toggle-row">
+                <label for="n-system">General System Notifications</label>
+                <input id="n-system" type="checkbox" {% if settings.notif_system %}checked{% endif %} />
+              </div>
+
+              <h2 class="panel-title" style="margin: 18px 0 12px;">Application Preferences</h2>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="p-city" class="form-label">Default City</label>
+                  <input id="p-city" type="text" value="Nagpur" readonly class="form-control" style="background: #f8faff;" />
+                </div>
+                <div class="form-field">
+                  <label for="p-date" class="form-label">Date Format</label>
+                  <select id="p-date" class="form-control">
+                    <option value="YYYY-MM-DD" {% if settings.date_format == 'YYYY-MM-DD' %}selected{% endif %}>YYYY-MM-DD</option>
+                    <option value="DD/MM/YYYY" {% if settings.date_format == 'DD/MM/YYYY' %}selected{% endif %}>DD/MM/YYYY</option>
+                    <option value="MMM DD, YYYY" {% if settings.date_format == 'MMM DD, YYYY' %}selected{% endif %}>MMM DD, YYYY</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="p-time" class="form-label">Time Format</label>
+                  <select id="p-time" class="form-control">
+                    <option value="12h" {% if settings.time_format == '12h' %}selected{% endif %}>12-hour (AM/PM)</option>
+                    <option value="24h" {% if settings.time_format == '24h' %}selected{% endif %}>24-hour</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="p-view" class="form-label">Preferred Dashboard View</label>
+                  <select id="p-view" class="form-control">
+                    <option value="Overview" {% if settings.dashboard_view == 'Overview' %}selected{% endif %}>Overview</option>
+                    <option value="Compact" {% if settings.dashboard_view == 'Compact' %}selected{% endif %}>Compact</option>
+                    <option value="Analytics Focus" {% if settings.dashboard_view == 'Analytics Focus' %}selected{% endif %}>Analytics Focus</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <button type="submit" class="btn-primary">Save Notifications &amp; Preferences</button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- E. About UrbanPulse AI -->
+          <section class="panel-card">
+            <h2 class="panel-title" style="margin-bottom: 12px;">About UrbanPulse AI</h2>
+            <p style="font-size: 13.5px; color: #475569; line-height: 1.65;">
+              <strong>Application Name:</strong> UrbanPulse AI<br/>
+              <strong>Primary City:</strong> Nagpur, Maharashtra, India<br/>
+              <strong>Version:</strong> 2.0.0<br/>
+              <strong>Description:</strong> An AI-powered Smart City Intelligence Platform uniting Dashboard monitoring, interactive City Map, historical Analytics, scikit-learn Prediction Center, grounded AI Assistant, Citizen Complaints tracking, and exportable Reports.
+            </p>
+            <p style="font-size: 12.5px; color: #64748b; margin-top: 12px;">
+              Built with Python, Flask, SQLite, scikit-learn, ReportLab, Chart.js, Leaflet.js &amp; OpenStreetMap.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/shell.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+  </body>
+</html>

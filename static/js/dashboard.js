@@ -134,17 +134,168 @@
     });
   }
 
-  // ---------------- 4. Leaflet.js + OpenStreetMap (Nagpur) ----------------
+  // ---------------- 4. Real-Time Traffic Map (Nagpur) ----------------
+  // Uses Google Routes API via /api/traffic/routes (server-side key kept in .env)
+  // rendered on Leaflet + OpenStreetMap. NEVER draws fake/random traffic roads.
   const mapEl = document.getElementById('nagpur-map');
+  const statusBadgeEl = document.getElementById('traffic-status-badge');
+  const msgEl = document.getElementById('traffic-message');
+  const updatedMetaEl = document.getElementById('traffic-updated-meta');
+  const roadSelectEl = document.getElementById('ctrl-road-select');
+  const toggleTrafficBtn = document.getElementById('ctrl-toggle-traffic');
+  const zoomInBtn = document.getElementById('ctrl-zoom-in');
+  const zoomOutBtn = document.getElementById('ctrl-zoom-out');
+  const locateBtn = document.getElementById('ctrl-locate');
+  const refreshBtn = document.getElementById('ctrl-refresh-traffic');
+  const routePanel = document.getElementById('route-info-panel');
+  const routeCloseBtn = document.getElementById('route-info-close');
+
+  const NAGPUR_CENTER = { lat: 21.1458, lng: 79.0882 };
   let nagpurMap = null;
+  let leafletRouteGroup = null;
+  let trafficEnabled = true;
 
-  if (mapEl && typeof L !== 'undefined') {
-    const NAGPUR_CENTER = [21.1458, 79.0882];
+  function fmtDuration(sec) {
+    if (sec === null || sec === undefined) return 'Unavailable';
+    const mins = Math.round(sec / 60);
+    return mins < 1 ? '< 1 min' : `${mins} min`;
+  }
 
+  function showRouteInfo(route, fallbackTimestamp) {
+    if (!routePanel || !route) return;
+    document.getElementById('route-info-name').textContent = route.name || 'Selected Road';
+    document.getElementById('route-info-cond').textContent =
+      route.status + (route.cached ? ' (Cached)' : '');
+    document.getElementById('route-info-dur').textContent = fmtDuration(route.duration_sec);
+    document.getElementById('route-info-normal').textContent = fmtDuration(route.static_duration_sec);
+    document.getElementById('route-info-delay').textContent =
+      route.delay_sec !== null && route.delay_sec !== undefined
+        ? fmtDuration(route.delay_sec)
+        : 'Unavailable';
+    document.getElementById('route-info-source').textContent = `Source: ${route.source || 'Google Routes API'}`;
+    document.getElementById('route-info-updated').textContent = `Fetched: ${route.fetched_at || fallbackTimestamp || 'N/A'}`;
+    routePanel.hidden = false;
+  }
+
+  if (routeCloseBtn && routePanel) {
+    routeCloseBtn.addEventListener('click', () => {
+      routePanel.hidden = true;
+    });
+  }
+
+  function updateTrafficStatusUI(data) {
+    const okRoutes = (data && data.routes ? data.routes : []).filter((r) => r.available);
+    const hasTraffic = okRoutes.some((r) => r.traffic_available);
+
+    if (statusBadgeEl) {
+      if (hasTraffic && data.cached) {
+        statusBadgeEl.textContent = 'Google Routes (Cached)';
+        statusBadgeEl.className = 'traffic-status-badge is-unavailable';
+      } else if (hasTraffic) {
+        statusBadgeEl.textContent = 'Google Routes Live';
+        statusBadgeEl.className = 'traffic-status-badge is-live';
+      } else if (okRoutes.length > 0) {
+        statusBadgeEl.textContent = 'Route Loaded (No Traffic Intervals)';
+        statusBadgeEl.className = 'traffic-status-badge is-unavailable';
+      } else {
+        statusBadgeEl.textContent = 'Traffic Data Unavailable';
+        statusBadgeEl.className = 'traffic-status-badge is-unavailable';
+      }
+    }
+
+    if (msgEl) {
+      msgEl.textContent =
+        (data && data.message) ||
+        'Traffic data unavailable. Check GOOGLE_MAPS_API_KEY in .env.';
+    }
+    if (updatedMetaEl) {
+      const cacheTag = data && data.cached ? ' • Cached' : '';
+      updatedMetaEl.textContent =
+        data && data.fetched_at
+          ? `Source: Google Routes API${cacheTag} • Updated: ${data.fetched_at}`
+          : 'Source: OpenStreetMap (base map only)';
+    }
+  }
+
+  function clearRouteOverlays() {
+    if (leafletRouteGroup) {
+      leafletRouteGroup.clearLayers();
+    }
+  }
+
+  function renderGoogleRoutesOnLeaflet(data) {
+    clearRouteOverlays();
+    if (!trafficEnabled || !leafletRouteGroup || !data || !data.routes) return;
+
+    const allBounds = [];
+    data.routes.forEach((route) => {
+      if (!route.available) return;
+      const segs = route.segments && route.segments.length
+        ? route.segments
+        : route.coords && route.coords.length >= 2
+          ? [{ coords: route.coords, color: '#94A3B8', status: 'Unavailable' }]
+          : [];
+
+      segs.forEach((seg) => {
+        if (!seg.coords || seg.coords.length < 2) return;
+        const poly = L.polyline(seg.coords, {
+          color: seg.color || '#94A3B8',
+          weight: 5,
+          opacity: 0.9,
+          lineCap: 'round',
+        });
+        poly.on('click', () => showRouteInfo(route, data.fetched_at));
+        poly.bindTooltip(`${route.name}: ${seg.status}`, { sticky: true });
+        poly.addTo(leafletRouteGroup);
+        seg.coords.forEach((pt) => allBounds.push(pt));
+      });
+    });
+
+    if (allBounds.length && nagpurMap && roadSelectEl && roadSelectEl.value !== 'all') {
+      nagpurMap.fitBounds(allBounds, { padding: [32, 32], maxZoom: 14 });
+    }
+    if (data.routes.length === 1 && data.routes[0].available) {
+      showRouteInfo(data.routes[0], data.fetched_at);
+    }
+  }
+
+  async function fetchGoogleRoutesTraffic(forceRefresh = false) {
+    const selectedRoad = (roadSelectEl && roadSelectEl.value) || 'all';
+    if (refreshBtn) {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Loading...';
+    }
+    if (msgEl) {
+      msgEl.textContent = 'Fetching Nagpur traffic from Google Routes API...';
+    }
+    try {
+      const qs = new URLSearchParams({ road: selectedRoad });
+      if (forceRefresh) qs.set('refresh', '1');
+      const res = await fetch(`/api/traffic/routes?${qs.toString()}`, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error('routes api error');
+      const data = await res.json();
+      updateTrafficStatusUI(data);
+      renderGoogleRoutesOnLeaflet(data);
+    } catch (_err) {
+      updateTrafficStatusUI({
+        available: false,
+        routes: [],
+        message: 'Unable to fetch traffic data from Google Routes API right now.',
+      });
+    } finally {
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Refresh';
+      }
+    }
+  }
+
+  function initLeafletNagpurMap() {
+    if (!mapEl || typeof L === 'undefined') return;
     nagpurMap = L.map('nagpur-map', {
-      center: NAGPUR_CENTER,
+      center: [NAGPUR_CENTER.lat, NAGPUR_CENTER.lng],
       zoom: 12,
-      zoomControl: true,
+      zoomControl: false,
       attributionControl: true,
     });
 
@@ -153,135 +304,17 @@
       attribution: '&copy; OpenStreetMap contributors',
     }).addTo(nagpurMap);
 
-    // Nagpur road traffic overlays (Smooth = Green, Moderate = Yellow, Heavy = Red)
-    const roadSegments = [
-      // Smooth Traffic (Green)
-      {
-        name: 'Amravati Road / Seminary Hills',
-        status: 'Smooth Traffic',
-        color: '#22C55E',
-        coords: [
-          [21.161, 79.035],
-          [21.156, 79.054],
-          [21.151, 79.075],
-        ],
-      },
-      {
-        name: 'Ambazari Lake - Hingna Corridor',
-        status: 'Smooth Traffic',
-        color: '#22C55E',
-        coords: [
-          [21.124, 79.026],
-          [21.132, 79.044],
-          [21.138, 79.061],
-        ],
-      },
-      {
-        name: 'Kamptee Road North',
-        status: 'Smooth Traffic',
-        color: '#22C55E',
-        coords: [
-          [21.186, 79.112],
-          [21.171, 79.099],
-          [21.158, 79.091],
-        ],
-      },
-      // Moderate Traffic (Yellow)
-      {
-        name: 'Inner Ring Road (West-South Arc)',
-        status: 'Moderate Traffic',
-        color: '#F59E0B',
-        coords: [
-          [21.153, 79.055],
-          [21.134, 79.057],
-          [21.119, 79.069],
-          [21.121, 79.098],
-        ],
-      },
-      {
-        name: 'Central Avenue Corridor',
-        status: 'Moderate Traffic',
-        color: '#F59E0B',
-        coords: [
-          [21.148, 79.089],
-          [21.151, 79.107],
-          [21.154, 79.126],
-        ],
-      },
-      {
-        name: 'Sadar Kingsway - Civil Lines',
-        status: 'Moderate Traffic',
-        color: '#F59E0B',
-        coords: [
-          [21.162, 79.079],
-          [21.153, 79.084],
-          [21.147, 79.086],
-        ],
-      },
-      // Heavy Traffic (Red)
-      {
-        name: 'Sitabuldi Variety Square - Railway Station',
-        status: 'Heavy Traffic',
-        color: '#EF4444',
-        coords: [
-          [21.143, 79.081],
-          [21.147, 79.086],
-          [21.150, 79.091],
-        ],
-      },
-      {
-        name: 'Wardha Road - Ajni Square',
-        status: 'Heavy Traffic',
-        color: '#EF4444',
-        coords: [
-          [21.142, 79.081],
-          [21.129, 79.078],
-          [21.118, 79.075],
-        ],
-      },
-      {
-        name: 'Wardhaman Nagar - CA Road Junction',
-        status: 'Heavy Traffic',
-        color: '#EF4444',
-        coords: [
-          [21.151, 79.111],
-          [21.147, 79.119],
-          [21.143, 79.127],
-        ],
-      },
-    ];
+    leafletRouteGroup = L.layerGroup().addTo(nagpurMap);
 
-    roadSegments.forEach((seg) => {
-      const polyline = L.polyline(seg.coords, {
-        color: seg.color,
-        weight: 5,
-        opacity: 0.85,
-        lineCap: 'round',
-      }).addTo(nagpurMap);
-
-      polyline.bindPopup(`<strong>${seg.name}</strong><br/>Status: ${seg.status}`);
-
-      const midpoint = seg.coords[Math.floor(seg.coords.length / 2)];
-      L.circleMarker(midpoint, {
-        radius: 6,
-        color: '#FFFFFF',
-        weight: 2,
-        fillColor: seg.color,
-        fillOpacity: 1,
-      })
-        .bindPopup(`<strong>${seg.name}</strong><br/>${seg.status}`)
-        .addTo(nagpurMap);
-    });
-
-    // Central Nagpur badge & pulsing blue dot
+    // Central Nagpur hub marker only (NO fake traffic lines)
     const pulseIcon = L.divIcon({
       className: '',
       html: '<div class="nagpur-pulse-dot"></div>',
       iconSize: [16, 16],
       iconAnchor: [8, 8],
     });
-    L.marker(NAGPUR_CENTER, { icon: pulseIcon })
-      .bindPopup('<strong>Nagpur</strong><br/>Zero Mile Smart City Hub')
+    L.marker([NAGPUR_CENTER.lat, NAGPUR_CENTER.lng], { icon: pulseIcon })
+      .bindPopup('<strong>Nagpur</strong><br/>Zero Mile Smart City Center')
       .addTo(nagpurMap);
 
     const labelIcon = L.divIcon({
@@ -290,10 +323,51 @@
       iconSize: [76, 28],
       iconAnchor: [38, 42],
     });
-    L.marker(NAGPUR_CENTER, { icon: labelIcon, interactive: false }).addTo(nagpurMap);
+    L.marker([NAGPUR_CENTER.lat, NAGPUR_CENTER.lng], { icon: labelIcon, interactive: false }).addTo(nagpurMap);
+
+    fetchGoogleRoutesTraffic(false);
   }
 
-  // Expand / collapse Live City Map inline (without separate City Map page)
+  initLeafletNagpurMap();
+
+  roadSelectEl?.addEventListener('change', () => {
+    if (roadSelectEl.value === 'all' && nagpurMap) {
+      nagpurMap.setView([NAGPUR_CENTER.lat, NAGPUR_CENTER.lng], 12);
+    }
+    fetchGoogleRoutesTraffic(false);
+  });
+
+  toggleTrafficBtn?.addEventListener('click', () => {
+    trafficEnabled = !trafficEnabled;
+    toggleTrafficBtn.classList.toggle('is-active', trafficEnabled);
+    toggleTrafficBtn.textContent = trafficEnabled ? 'Traffic ON' : 'Traffic OFF';
+    if (!trafficEnabled) {
+      clearRouteOverlays();
+    } else {
+      fetchGoogleRoutesTraffic(false);
+    }
+  });
+
+  zoomInBtn?.addEventListener('click', () => {
+    if (nagpurMap) nagpurMap.zoomIn();
+  });
+
+  zoomOutBtn?.addEventListener('click', () => {
+    if (nagpurMap) nagpurMap.zoomOut();
+  });
+
+  locateBtn?.addEventListener('click', () => {
+    if (!navigator.geolocation || !nagpurMap) return;
+    navigator.geolocation.getCurrentPosition((pos) => {
+      nagpurMap.setView([pos.coords.latitude, pos.coords.longitude], 14);
+    });
+  });
+
+  refreshBtn?.addEventListener('click', () => {
+    fetchGoogleRoutesTraffic(true);
+  });
+
+  // Expand / collapse Live City Map inline
   const mapCard = document.getElementById('map-card');
   const fullMapBtn = document.getElementById('toggle-full-map');
   if (mapCard && fullMapBtn) {
@@ -301,7 +375,7 @@
       const expanded = mapCard.classList.toggle('is-expanded');
       fullMapBtn.textContent = expanded ? 'Close Full Map \u2192' : 'View Full Map \u2192';
       setTimeout(() => {
-        nagpurMap?.invalidateSize();
+        if (nagpurMap) nagpurMap.invalidateSize();
       }, 150);
     });
   }
